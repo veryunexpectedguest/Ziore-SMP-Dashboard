@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -6,7 +6,7 @@
   <title>Ziore SMP Dashboard</title>
 
   <!-- Official Favicon: keep ZioreV6.png in the same folder as index.html -->
-  <link rel="icon" type="image/png" href="ZioreV6.png">
+  <link rel="icon" type="image/png" href="ZioreV6.png" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -66,7 +66,7 @@
       background-color: var(--bg-surface-hover);
     }
 
-    /* Styled dark-purple "Z" monogram fallback when ZioreV6.png is not present */
+    /* Styled dark-purple "Z" monogram fallback when ZioreV6.jpg is not present */
     .logo-fallback {
       display: flex;
       align-items: center;
@@ -141,13 +141,19 @@
 
     /* Overall Ziore Status: PREPARING (ready for manual HTML edit) */
     .status-preparing {
-      background-color: rgba(168, 85, 247, 0.18);
-      color: #e9d5ff;
-      border-color: rgba(168, 85, 247, 0.55);
+      background-color: rgba(245, 158, 11, 0.16);
+      color: #fde68a;
+      border-color: rgba(245, 158, 11, 0.5);
     }
     .status-preparing .status-dot {
-      background-color: #a855f7;
-      box-shadow: 0 0 8px rgba(168, 85, 247, 0.85);
+      background-color: #f59e0b;
+      box-shadow: 0 0 8px rgba(245, 158, 11, 0.85);
+      animation: preparingPulse 1.8s ease-in-out infinite;
+    }
+
+    @keyframes preparingPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
     }
 
     /* Minecraft Server Status: OFFLINE */
@@ -572,6 +578,7 @@
         </div>
 
         <!-- Season Date-Span Chart (April 2026 – July 2026) -->
+        <!-- Season Date-Span Chart (April 2026 – June 2026) -->
         <div class="panel p-5 sm:p-6 mb-8">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
             <div>
@@ -579,7 +586,7 @@
                 Season Date-Span Chart
               </h2>
               <p class="text-xs text-[#9f94b8] mt-0.5">
-                Spanning April 2026 – July 2026. Seasons 2 and 3 have unknown end dates.
+                Spanning April 2026 – June 2026. Seasons 2 and 3 have unknown end dates.
               </p>
             </div>
             <div class="flex flex-wrap items-center gap-4 text-xs text-[#9f94b8]">
@@ -597,11 +604,10 @@
           <!-- Month Axis Labels -->
           <div class="grid grid-cols-[84px_1fr] gap-3 mb-2 text-[11px] font-medium text-[#9f94b8]">
             <div></div>
-            <div class="grid grid-cols-4 px-0.5">
+            <div class="grid grid-cols-3 px-0.5">
               <span>Apr 2026</span>
               <span>May 2026</span>
               <span>Jun 2026</span>
-              <span>Jul 2026</span>
             </div>
           </div>
 
@@ -824,12 +830,13 @@
       }
 
       // Render horizontal Season Date-Span Chart (April 1, 2026 – July 31, 2026)
+      // Render horizontal Season Date-Span Chart (April 1, 2026 – June 30, 2026)
       function renderSeasonChart() {
         const container = document.getElementById("season-chart-rows");
         if (!container) return;
 
         const rangeStart = Date.parse("2026-04-01T00:00:00Z");
-        const rangeEnd = Date.parse("2026-07-31T23:59:59Z");
+        const rangeEnd = Date.parse("2026-06-30T23:59:59Z");
         const totalMs = rangeEnd - rangeStart;
 
         const pct = (iso) => {
@@ -877,9 +884,8 @@
               </div>
               <div class="chart-track">
                 <!-- Vertical month grid lines -->
-                <div class="absolute inset-y-0 left-1/4 w-px bg-[#221936]"></div>
-                <div class="absolute inset-y-0 left-1/2 w-px bg-[#221936]"></div>
-                <div class="absolute inset-y-0 left-3/4 w-px bg-[#221936]"></div>
+                <div class="absolute inset-y-0 left-1/3 w-px bg-[#221936]"></div>
+                <div class="absolute inset-y-0 left-2/3 w-px bg-[#221936]"></div>
                 ${barHTML}
               </div>
             </div>
